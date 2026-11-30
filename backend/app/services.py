@@ -429,7 +429,7 @@ def ai_meal_pairing(user: dict, body: dict) -> Iterator[dict]:
     ) + ". Serve reds slightly cool (14–16°C) and whites at 8–10°C."
     msgs = [
         {"role": "system", "content": f"You are a sommelier for a home wine cellar. Recommend ONLY bottles from the inventory, cite their location. {ENGLISH}"},
-        {"role": "user", "content": f"Inventory:\n{ctx}\n\nMeal: {meal}\nRank the best 3 bottles and explain each pairing in one or two sentences."},
+        {"role": "user", "content": f"Inventory:\n{ctx}\n\nMeal: {meal}\nRank the best 3 bottles and explain each pairing in one or two sentences. Answer in English only."},
     ]
     yield from _stream_text(msgs, fb)
     yield {"type": "done"}
@@ -526,7 +526,7 @@ def ai_ask(user: dict, body: dict) -> Iterator[dict]:
     msgs = [
         {"role": "system", "content": f"You are the AI sommelier inside a smart wine cellar. Prefer bottles from the inventory and cite location; "
                                       f"if suggesting purchases, say so. {ENGLISH}"},
-        {"role": "user", "content": f"{uctx}\nInventory:\n{ctx}\n\nQuestion: {q}"},
+        {"role": "user", "content": f"{uctx}\nInventory:\n{ctx}\n\nQuestion: {q}\n\n(Answer in English only, even if the question is not in English.)"},
     ]
     yield from _stream_text(msgs, fb, max_tokens=450)
     yield {"type": "done"}
