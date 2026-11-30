@@ -20,6 +20,8 @@
 !.env.production.example
 node_modules/
 .DS_Store
+/NOTES.md
+/blog/
 
 # Python / local databases (generated at runtime)
 __pycache__/

@@ -16,8 +16,6 @@
 \usepackage{enumitem}
 \usepackage{tabularx}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-% DRAFT: red notes mark open questions for the team. Remove before submission.
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 % technology logo with a figure caption under it, kept together in one box: \logofig{python}{Python}
@@ -77,7 +75,7 @@ Seoul, Republic of Korea\\
 \maketitle
 \raggedbottom
 \begin{abstract}
-The premium home appliance sector increasingly competes on artificial intelligence (AI) and user experience (UX) rather than hardware specifications. Yet commercial wine cellars remain passive climate-control units, and third-party cellar apps require manual tracking with no link between the physical racks and the digital record. This paper presents OmniCave, a cloud-powered wine cellar management system designed for transparent display doors. Each bottle's label is read once when it is stored: Amazon Rekognition reads the text and an LLM turns it into wine details, so bottles outside the catalog are read too; the system suggests a free position, tracks every bottle in centimeter coordinates, and reconciles successive cellar scans into inventory changes, including freely stacked bottles. Four fictional AI sommeliers, each a Low-Rank Adaptation (LoRA) adapter on a shared Qwen2.5-7B model served by vLLM, debate any bottle using retrieved evidence. On unseen wines, 98--100\% of the adapters' answers pass every check (the sommelier's own scoring scale, the expected length, and facts taken only from the evidence), against 0--28\% for the base model with the same prompt and evidence. The same base model also reads label text, explains each bottle's drinking window, and writes a news briefing tied to the owner's bottles, and every model answer is checked against its evidence before it is shown. The door display, an Android app, and an iOS app share one cloud backend and stay synchronized over WebSocket, so the appliance runs as a thin client within the cellar's thermal and memory limits.
+The premium home appliance sector increasingly competes on artificial intelligence (AI) and user experience (UX) rather than hardware specifications. Yet commercial wine cellars remain passive climate-control units, and third-party cellar apps require manual tracking with no link between the physical racks and the digital record. This paper presents OmniCave, a cloud-powered wine cellar management system designed for transparent display doors. Each bottle's label is read once when it is stored: Amazon Rekognition reads the text and an LLM turns it into wine details, so bottles outside the catalog are read too; the system suggests a free position, tracks every bottle in centimeter coordinates, and reconciles successive cellar scans into inventory changes, including freely stacked bottles. Four fictional AI sommeliers, each a Low-Rank Adaptation (LoRA) adapter on a shared Qwen2.5-7B model served by vLLM, debate any bottle using retrieved evidence. On unseen wines, 98--100\% of the adapters' answers pass every check (the sommelier's own scoring scale, the expected length, and facts taken only from the evidence), against 0--28\% for the base model with the same prompt and evidence. The same base model also reads label text, explains each bottle's drinking window, and writes a news briefing tied to the owner's bottles, and the backend checks drinking and briefing notes against their evidence before display. The door display, an Android app, and an iOS app share one cloud backend and stay synchronized over WebSocket, so the appliance is designed to operate as a thin client.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -131,7 +129,7 @@ The key contributions of this work are summarized as follows:
 \begin{itemize}
     \item \textbf{Label Recognition and Centimeter-Level Spatial Mapping:} Reads each bottle's label and vintage once, when the bottle is stored (Amazon Rekognition text detection, turned into wine details by the LLM and matched against a wine catalog), suggests a free position, and asks the owner to confirm. Bottles are tracked in centimeter coordinates rather than rigid slots, including bottles stacked on top of one another, and a reconciliation engine turns successive cellar scans into new, moved, removed, and hidden bottles.
     \item \textbf{Cloud-Backed Multi-Agent LLM Architecture:} Replaces resource-constrained edge computing with a high-performance cloud backend (LG Datacenter). This paradigm shift allows the system to deploy massive, state-of-the-art Large Language Models (LLMs) without imposing any thermal, processing, or memory constraints on the cellar appliance itself. The cloud architecture orchestrates multi-agent dialogues among four sommeliers, each a LoRA adapter trained on verified, evidence-grounded data: on unseen wines the adapters keep their sommelier's scoring scale and grounded facts in 98--100\% of answers, against 0--28\% for prompting alone, at a training cost of under five dollars.
-    \item \textbf{AI-Driven UX Enhancement:} Transcending basic touch interactions, the cloud-integrated AI engine drastically elevates the overall user experience. From the owner's cellar, history, and preferences, the system proactively offers personalized features---drinking windows estimated from 13,561 windows stated in wine reviews, with a short note on how each bottle tastes now and later; a daily news briefing tied to the owner's bottles; and food pairings---transforming passive wine storage into an actively managed ecosystem.
+    \item \textbf{AI-Driven UX Enhancement:} Transcending basic touch interactions, the cloud-integrated AI engine drastically elevates the overall user experience. From the owner's cellar, history, and preferences, the system proactively offers personalized features---drinking windows estimated from wine-review data, with a short note on how each bottle tastes now and later; a daily news briefing tied to the owner's bottles; and food pairings---transforming passive wine storage into an actively managed ecosystem.
     \item \textbf{Multi-Device Distributed Scalability:} Establishes a synchronized system architecture that seamlessly unifies multiple physical cellar units under a single user profile. Leveraging cloud centralization, it guarantees real-time synchronization between the mobile application and the appliance, eradicating tracking discrepancies.
 \end{itemize}
 
@@ -743,7 +741,7 @@ Table~\ref{tab:computer-resources} lists the computer resources used for develop
     \item Optimal Drinking Window Recommendations
     \begin{itemize}
         \item Description: Identifies bottles that have reached their recommended drinking window.
-        \item Feature: The wine information page displays the drinking window, indicates whether a bottle is ready to drink, and adds a short note on how the wine tastes now and later. Catalog wines keep their own window; other wines get one from an aging table built from the windows stated in 13,561 reviews (by color, grape, country, and region).
+        \item Feature: The wine information page displays the drinking window, indicates whether a bottle is ready to drink, and adds a short note on how the wine tastes now and later. Catalog wines keep their own window. The aging table for other wines groups review data by color, grape, country, and region.
         \item Action: The system compares the current date with the available drinking-window information and recommends bottles that have reached their optimal drinking period.
     \end{itemize}
 
@@ -796,6 +794,10 @@ Table~\ref{tab:computer-resources} lists the computer resources used for develop
         \item Action: When a wine is selected via the touch display, the backend selects each sommelier's LoRA adapter per turn on the GPU server, orchestrates the multi-agent debate, and streams the interactive conversation in real-time to the transparent display.
     \end{itemize}
 
+\end{itemize}
+
+\subsubsection{Personalized Daily Wine Briefing}
+\begin{itemize}
     \item Daily Wine News Briefing
     \begin{itemize}
         \item Description: Provides users with daily updates and news related to wine, wine storage, and wine preservation.
@@ -894,7 +896,7 @@ Table~\ref{tab:computer-resources} lists the computer resources used for develop
     \begin{itemize}
         \item Description: Dynamically switches sommeliers during multi-agent dialogue generation by loading and unloading specific Low-Rank Adaptation (LoRA) weight matrices on the cloud server.
         \item Feature: A server-side LoRA adapter manager dynamically maps and injects sommelier-specific weight adapters into the base LLM inference pipeline while optimizing GPU VRAM utilization.
-        \item Action: When dialogue transitions from Sommelier A to Sommelier B, the cloud backend loads the corresponding LoRA adapter for Sommelier B and routes the subsequent generation request through the newly activated sommelier.
+        \item Action: When dialogue transitions from Sommelier A to Sommelier B, the cloud backend selects Sommelier B's adapter for the next request. The prototype registers the four built-in adapters when vLLM starts and selects among them per turn.
     \end{itemize}
 
     \item Continuous Sommelier Expansion
@@ -905,6 +907,9 @@ Table~\ref{tab:computer-resources} lists the computer resources used for develop
     \end{itemize}
 \end{itemize}
 
+
+\subsubsection{Mobile Application Integration}
+The Android and iOS clients sign in to the shared API and request inventory, search results, cellar status, and recommendations for the selected cellar. Bottle edits and climate setpoints are sent to the same REST endpoints as the door display. The server scopes each write to the signed-in owner. A WebSocket change event causes open apps to refresh affected data, including in-app alerts. The prototype demonstrates zone setpoint changes with simulated climate telemetry.
 
 \subsection{Non-Functional Requirements}
 
@@ -1530,7 +1535,7 @@ The same bottle receives three different verdicts on three different scales, eac
 \end{tabularx}
 \end{minipage}\par\smallskip
 
-\textbf{Drinking windows.} Bottles outside the catalog used to get the vintage plus 2 to 12 years. As ground truth we parsed the drinking windows that 81,000 wine reviews~\cite{winereviews} state, giving 13,561 wines, split by producer so that no producer is in both parts. A plain aging table (the median start and length per color, grape, country, and region) was the strongest predictor, and it is what the system uses (Table~\ref{tab:drinking}). The base model given the table's answer only copied it, and a LoRA adapter trained on 10,000 windows was not better overall, so it is not used. The model is used where it adds value: the details page shows two or three neutral sentences on how the wine tastes now and later, written from the window and from tasting words typical of young and mature wines of its kind. A rule check rejects any year, aroma, or name that is not in this evidence; all 137 test notes passed, and a rejected note falls back to a fixed sentence.
+\textbf{Drinking windows.} Bottles outside the catalog used to get the vintage plus 2 to 12 years. As ground truth we parsed the drinking windows that 81,000 wine reviews~\cite{winereviews} state, giving 13,561 wines, 2,841 with both window endpoints. We split the data by producer so that each producer appears in only one split. A plain aging table (the median start and length per color, grape, country, and region) was the strongest predictor, and it is what the system uses (Table~\ref{tab:drinking}). The base model given the table's answer only copied it, and a LoRA adapter trained on 10,000 windows was not better overall, so it is not used. The model is used where it adds value: the details page shows two or three neutral sentences on how the wine tastes now and later, written from the window and from tasting words typical of young and mature wines of its kind. A rule check rejects any year, aroma, or name that is not in this evidence; all 137 test notes passed, and a rejected note falls back to a fixed sentence.
 
 \par\smallskip
 \noindent\begin{minipage}{\columnwidth}
@@ -1580,7 +1585,7 @@ The same bottle receives three different verdicts on three different scales, eac
     \item \textbf{Data:} the database is a private Amazon RDS instance with automated daily backups, so the server itself holds no data and can be replaced.
     \item \textbf{Display hosting:} the door display is hosted on Vercel and packaged as an \texttt{.ipk} for webOS.
     \item \textbf{GPU on demand:} the sommelier server is started only for tests and demonstrations; otherwise the backend uses the mock provider.
-    \item \textbf{Continuous integration:} every push runs the test suites and builds (Section~\ref{sec:testing}).
+    \item \textbf{Continuous integration:} pull requests run the test suites and builds (Section~\ref{sec:testing}).
 \end{enumerate}
 
 \textbf{Location of source code.} \url{https://github.com/enkhbold0519/omnicave/tree/main/deploy}
@@ -1597,7 +1602,7 @@ The same bottle receives three different verdicts on three different scales, eac
 \textbf{Technologies.} AWS EC2 (t3.small), Amazon RDS for PostgreSQL 17, Amazon Rekognition, Docker, Caddy, Vercel, RunPod, GitHub Actions. The AWS resources run in the Sydney region (ap-southeast-2), which our AWS plan is limited to; a production deployment would run in the LG Datacenter or a Korean region.
 
 \subsection{Testing and Continuous Integration}\label{sec:testing}
-Every push and pull request runs six GitHub Actions jobs (Table~\ref{tab:tests}). The backend suite starts the real API on a temporary database and calls it over HTTP, so the tests exercise the same routes as the apps; it runs once on SQLite and once on PostgreSQL 17, because the two databases differ in small ways that only show up at run time. A further job checks that the debate prompt in the backend is still identical to the one the LoRA adapters were trained on. Measured with coverage.py, the backend tests run 84\% of the backend's code lines; the largest untested part is the FastAPI start-up wrapper, which the tests replace with the same route table on a standard-library server.
+Six GitHub Actions jobs run on pull requests, pushes to the main or tests-ci branches, and manual dispatch (Table~\ref{tab:tests}). The backend suite exercises the shared route table over HTTP through the development server, once on SQLite and once on PostgreSQL 17. A separate job checks that the backend debate prompt matches the LoRA training prompt. The tests exercise 84\% of the backend's code lines. The FastAPI start-up wrapper is outside the backend HTTP fixture.
 
 \par\smallskip
 \noindent\begin{minipage}{\columnwidth}
@@ -1614,7 +1619,7 @@ Every push and pull request runs six GitHub Actions jobs (Table~\ref{tab:tests})
 \hline Backend (pytest) & 66 & Accounts, consents, security, inventory, geometry, vision reconciliation, label reading, devices, climate, AI, own sommeliers, LLM fallback, live sync, drinking windows, news briefing, market prices; CI on SQLite and PostgreSQL \\
 \hline Door display (Vitest) & 18 & Sommelier score badges and verdict, offline cache and write queue, logout clean-up, sign-up reply, screen saver; CI before every build \\
 \hline Android (JUnit) & 11 & JSON models; CI compiles the app and runs the tests \\
-\hline iOS (XCTest) & 30 & JSON models, offline mode, API client against stubbed HTTP; CI on a macOS runner. One UI journey (sign-in, cellar, 3D view) runs on a Mac with the iOS Simulator \\
+\hline iOS (XCTest) & 30 & CI runs 29 tests for JSON models, offline mode, and the API client against stubbed HTTP. One UI journey (sign-in, cellar, 3D view) runs separately on the iOS Simulator \\
 \hline AI prompt check & 1 & Served debate prompt equals the training prompt; CI \\
 \hline
 \end{tabularx}
@@ -1622,8 +1627,16 @@ Every push and pull request runs six GitHub Actions jobs (Table~\ref{tab:tests})
 
 The tests found real defects: the PostgreSQL job caught a database statement that worked only on SQLite, and the display tests showed that changes queued while offline were sent twice after reconnecting and that a logged-out user's cached data stayed on the door. All three were fixed before submission.
 
+\smallskip
+\noindent\textit{Functional test examples.}\par
+\textbf{UC1, User Management.} With a registered owner, repeat registration using the same username and email. The API must return HTTP 409 (\texttt{test\_auth.py}).
+
+\textbf{UC2, Multi-Cellar Management.} Register an appliance and attempt to pair it with an invalid code, then with its issued code. The first attempt must return HTTP 404. The second must create the named cellar, and the appliance must receive its device token (\texttt{test\_devices.py}).
+
+\textbf{UC7, Multi-Agent Dialogue.} Configure the local vLLM test stub to return HTTP 503 and request a streamed completion. The client must receive the configured fallback text (\texttt{test\_llm.py}).
+
 \section{Use Cases}
-This section describes the main use cases from the owner's point of view, each linked to the requirement it covers. Screens are from the door display; the phone apps offer the same flows except the screen saver (UC12), which exists only on the door.
+This section describes the main use cases from the owner's point of view and links each to the requirement it covers. The screenshots show the door display. Section~\ref{sec:limitations} describes where the mobile apps differ.
 
 \subsection{UC1: Create an Account}
 \textbf{Requirement:} User Management \quad \textbf{Actors:} Owner
@@ -1653,11 +1666,18 @@ This section describes the main use cases from the owner's point of view, each l
 
 \textbf{Flow:}
 \begin{enumerate}
-    \item The cellar door shows a 6-digit pairing code.
-    \item In the app, the owner chooses Add cellar and enters the code and a name.
+    \item The appliance shows a 6-digit pairing code. In the prototype, the edge simulator prints this code.
+    \item In the door display, the owner opens Profile, My cellars, Add a cellar, and Link a new appliance. The owner enters the code and a name and taps Link (Fig.~\ref{fig:uc-link-appliance}).
     \item The cellar appears in the app and on the door, with its racks and zones.
 \end{enumerate}
 \textbf{Postconditions:} The appliance is linked to the account and starts sending sensor data.
+
+\begin{figure}[htbp]
+\centering
+\shot[0.55]{link-appliance.jpg}{}
+\caption{Linking a simulated cellar appliance on the door display}
+\label{fig:uc-link-appliance}
+\end{figure}
 
 \subsection{UC3: Store a New Bottle}
 \textbf{Requirement:} Inventory Mapping \quad \textbf{Actors:} Owner, label recognition (Amazon Rekognition and the LLM)
@@ -1891,7 +1911,7 @@ This section describes the main use cases from the owner's point of view, each l
 
 \textbf{Distinct sommelier voices at low cost.} One small LoRA adapter per sommelier, trained for under five dollars, raised the share of answers that pass every check from 0--28\% for the base model to 98--100\%. Both models stayed grounded in the retrieved evidence, so the gain comes from each sommelier's own voice, scale, and answer length.
 
-\textbf{AI only where it helps.} For each AI feature we first measured a simple method. For label reading, a text match already found catalog wines, and the language model mattered for wines outside the catalog (from 0 to 86\% fully read). For drinking windows, an aging table beat both the base model and a trained adapter, so the model only explains the window. Every model answer is checked against its evidence before it is shown, and every AI feature has a fixed fallback when the GPU server is off.
+\textbf{AI only where it helps.} For each AI feature we first measured a simple method. For label reading, a text match already found catalog wines, and the language model mattered for wines outside the catalog (from 0 to 86\% fully read). For drinking windows, an aging table beat both the base model and a trained adapter, so the model only explains the window. The backend checks drinking and briefing notes against retrieved evidence. Each AI feature has a fallback when the GPU server is off.
 
 \textbf{A working cloud deployment.} The system runs on AWS (EC2 with Caddy for HTTPS, RDS for PostgreSQL) and Vercel for about \$45 per month, with 66 automated backend tests and six continuous-integration jobs checking every pull request.
 
@@ -1902,7 +1922,7 @@ This section describes the main use cases from the owner's point of view, each l
 
 \textbf{Serving the AI.} Training the adapters was easier than serving them. Proxy settings, buffered streaming, and small differences between the served prompt and the training prompt each caused failures that appeared only on the live server. A check that compares the two prompts now runs in continuous integration.
 
-\textbf{Checking the data first.} The first drinking-window evaluation found only about 100 windows in 81,000 reviews, because the data mirror had glued year ranges together (``Drink 20192031''). Fixing the parser gave 13,561 windows and changed which method performed best.
+\textbf{Checking the data first.} The first drinking-window evaluation found only about 100 windows in 81,000 reviews, because the data mirror had glued year ranges together (``Drink 20192031''). Fixing the parser recovered drinking-window data for 13,561 wines. The revised evaluation favored an aging table.
 
 \textbf{webOS packaging.} webOS loads applications from local files, which breaks modern JavaScript module loading, so the display is built into a single bundle without code splitting.
 

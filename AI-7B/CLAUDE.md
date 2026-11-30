@@ -3,7 +3,7 @@
 Four fictional critic personas debate a bottle in the apps' Sommelier table (display and Android). Each persona is one LoRA on
 `Qwen/Qwen2.5-7B-Instruct`. Facts (scores, prices, drink windows, tasting notes, crowd ranks) come from
 retrieved evidence (RAG), which is appended to the backend's prompt. The LoRA supplies the voice and
-how the persona argues from that evidence. Full history, decisions and measured numbers: `PLAN.md`.
+how the persona argues from that evidence. See [the evaluation report](eval/report.md) for measured results.
 
 ## Status (2026-11-18)
 | Done | Not done |
@@ -120,8 +120,11 @@ Split by producer 80/20: `data/drink_{train,eval}.jsonl`.
   `data/raw/`), then `python eval_drinking.py`.
 
 ## Rebuild from scratch (measured: about 2 h on an A100, $4.45)
+The data builders read the X-Wines downloads and the research-only Wine Enthusiast review mirror from
+`data/raw/`. The [paper's bibliography](../documents/wine_cellar.pdf) lists the source datasets.
+
 ```bash
-python build_xwines.py && python build_pool.py          # local, needs data/raw (see PLAN.md for sources)
+python build_xwines.py && python build_pool.py          # local, needs data/raw
 # on the pod, files in /root/omnicave, scripts from pod/:
 ./setup.sh                                              # with the teacher model
 ./run.sh gen_full.log generate.py --debates-train 3 --debates-eval 1 --n 4

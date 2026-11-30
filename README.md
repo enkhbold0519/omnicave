@@ -50,8 +50,8 @@ The system rests on four ideas:
 - **Label recognition:** photograph a bottle; Amazon Rekognition reads the text, the same Qwen model turns it into
   wine fields (fixing OCR slips, never inventing a vintage), the backend matches it to a wine and suggests a free spot,
   and the owner confirms. Wines outside the catalog keep the fields the model read.
-- **Drinking windows:** wines without a known window get one from an aging table built from 13,561 windows stated in
-  published reviews (status match 87.5%, against 69% for a fixed rule), with a short note on when to open the bottle.
+- **Drinking windows:** wines without a known window get one from an aging table built from review data covering
+  13,561 wines, 2,841 with both window endpoints (status match 87.5%, against 69.2% for a fixed rule).
 - **Bottles mapped in centimetres:** free stacking with gravity, a to-scale door view and a 3D view. Scan
   reconciliation turns successive scans into new, moved, removed and hidden bottles.
 - **Climate monitoring:** temperature and humidity per zone, with history and alerts, from the paired appliance
@@ -67,6 +67,17 @@ The system rests on four ideas:
 
 <img src="documents/images/architecture-light.png" alt="OmniCave architecture" width="100%">
 
+## Try OmniCave
+
+1. Open the live demo linked above, create an account, and sign in. The app creates a sample cellar with bottles.
+2. Open **Inventory**, search for a wine, and select it. In its details, choose **Find** to highlight the bottle. Switch between **Door** and **3D** to see its position.
+3. Open **Sommelier** to start a tasting, or **Briefing** to see news and drinking windows for the cellar.
+
+The prototype uses simulated in-cellar scans and climate readings. AI features use fallback responses when the GPU service is unavailable.
+
+For a local browser demo, start the [backend](backend/README.md) with its default mock providers, then start the [door display](webos/README.md).
+See the [Android setup](mobile/Kotlin/README.md) and [iOS setup](mobile/ios/how-to-run-ios-app.md) for native clients.
+
 ## Tech Stack
 
 | Layer | Technologies |
@@ -81,9 +92,9 @@ The system rests on four ideas:
 
 ## Testing
 
-Every push and pull request runs six GitHub Actions jobs. The backend suite starts the real API on a temporary
-database and calls it over HTTP, the same way the apps do, once on SQLite and once on PostgreSQL 17. The backend
-tests cover 84% of the backend's code lines.
+The [GitHub Actions workflow](.github/workflows/ci.yml) runs six jobs on pull requests, pushes to `main` or `tests-ci`,
+and manual dispatch. The backend suite exercises the shared API routes over HTTP using the development server and a
+temporary database, once on SQLite and once on PostgreSQL 17. The backend tests cover 84% of the backend's code lines.
 
 | Component | Tests | What they cover | Runs in |
 |---|---|---|---|
@@ -99,14 +110,12 @@ reconnecting, and a logged-out user's data left on the door. All three are fixed
 ```bash
 cd backend && python -m pytest                    # backend
 cd webos/wine-cellar-display && npm test          # door display
+cd mobile/Kotlin && bash ./gradlew :app:testDebugUnitTest  # Android
 cd mobile/ios && swift test                       # iOS (macOS only)
 ```
 
 ## Demo Video
 
-<!-- TODO: replace with a YouTube thumbnail linking to the video:
-<a href="https://www.youtube.com/watch?v=VIDEO_ID"><img src="https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg" alt="OmniCave demo video" width="100%"></a>
--->
 *Coming soon.*
 
 ## Repository
