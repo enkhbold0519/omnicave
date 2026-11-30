@@ -393,7 +393,7 @@ def _inventory_context(c, uid: int, limit: int = 40) -> str:
     lines = []
     for b in _all_bottles(c, uid)[:limit]:
         p = market.current(b)["price"]
-        lines.append(f"- [{b['serial']}] {b['producer']} {b['name']} {b['vintage'] or 'NV'} | {b['color']} | {b['region']}, {b['grape']} | "
+        lines.append(f"- {b['producer']} {b['name']} {b['vintage'] or 'NV'} | {b['color']} | {b['region']}, {b['grape']} | "
                      f"window {b['drink_from']}-{b['drink_to']} | ${p:.0f} | {b['cellar_name']} · {_loc(b)}")
     return "\n".join(lines) or "(empty cellar)"
 
