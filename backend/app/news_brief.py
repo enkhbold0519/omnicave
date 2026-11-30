@@ -97,7 +97,7 @@ def pick(items: list[dict], bottles: list[dict], profile: dict, year: int) -> li
     for n, (_, it, hits, bs) in enumerate(scored[:TOP_ARTICLES], 1):
         out.append({"n": n, "title": it["title"], "summary": it["summary"], "link": it.get("link", ""),
                     "source": it.get("source", ""), "matched": hits[:4],
-                    "bottles": [{"wine": f"{b['producer']} {b['name']} {b['vintage'] or 'NV'}",
+                    "bottles": [{"wine": f"{'' if b['name'].startswith(b['producer']) else b['producer'] + ' '}{b['name']} {b['vintage'] or 'NV'}",
                                  "window": f"{b['drink_from']}-{b['drink_to']}", "status": status(b, year),
                                  "location": b.get("location", "")} for b in bs]})
     return out
