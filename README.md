@@ -81,7 +81,7 @@ The system rests on four ideas:
 
 ## Testing
 
-Every push and pull request runs five GitHub Actions jobs. The backend suite starts the real API on a temporary
+Every push and pull request runs six GitHub Actions jobs. The backend suite starts the real API on a temporary
 database and calls it over HTTP, the same way the apps do, once on SQLite and once on PostgreSQL 17. The backend
 tests cover 84% of the backend's code lines.
 
@@ -90,7 +90,7 @@ tests cover 84% of the backend's code lines.
 | Backend (pytest) | 66 | accounts, consents, inventory, geometry, scan reconciliation, label reading, devices, climate, AI, live sync, drinking windows, briefing, prices | CI (SQLite and PostgreSQL) |
 | Door display (Vitest) | 18 | sommelier score badges, offline cache and write queue, logout clean-up, screen saver | CI, before every build |
 | Android (JUnit) | 11 | JSON models | CI, after compiling the app |
-| iOS (XCTest) | 30 | JSON models, offline mode, API client, one UI journey | macOS (Xcode) |
+| iOS (XCTest) | 30 | JSON models, offline mode, API client; one UI journey | CI on macOS (29); the UI journey on a Mac with the iOS Simulator |
 | AI prompt check | 1 | the served debate prompt still equals the one the LoRAs were trained on | CI |
 
 The tests found real defects: a database statement that worked only on SQLite, offline changes sent twice after
@@ -99,6 +99,7 @@ reconnecting, and a logged-out user's data left on the door. All three are fixed
 ```bash
 cd backend && python -m pytest                    # backend
 cd webos/wine-cellar-display && npm test          # door display
+cd mobile/ios && swift test                       # iOS (macOS only)
 ```
 
 ## Demo Video

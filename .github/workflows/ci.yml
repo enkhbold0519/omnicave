@@ -155,3 +155,15 @@ jobs:
       - name: Compile Android application and run unit tests
         working-directory: mobile/Kotlin
         run: bash ./gradlew :app:assembleDebug :app:testDebugUnitTest --no-daemon
+
+  ios-tests:
+    name: iOS Tests (Swift package)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Swift package tests
+        working-directory: mobile/ios
+        run: swift test
