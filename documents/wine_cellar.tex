@@ -135,45 +135,6 @@ The key contributions of this work are summarized as follows:
 
 \section{Requirements}
 
-\subsection{Implementation Status}\label{sec:status}
-All requirements below are kept as written. Table~\ref{tab:status} states how far the prototype meets each one: \emph{Implemented} (works and is tested in software), \emph{Partial} (some parts missing or limited, reason given), \emph{Simulated} (works only on simulated hardware data), and \emph{Not measured} (a design target without measurement). No requirement is dropped.
-\par\smallskip
-\noindent\begin{minipage}{\columnwidth}
-\centering
-\refstepcounter{table}\label{tab:status}
-{\footnotesize TABLE \Roman{table}. \textit{Requirement Status}\par}
-\smallskip
-\scriptsize
-\setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.0}
-\begin{tabularx}{\columnwidth}{|>{\raggedright\arraybackslash}p{0.23\columnwidth}|>{\raggedright\arraybackslash}p{0.15\columnwidth}|Y|}
-\hline
-\multicolumn{1}{|c|}{Requirement} & \multicolumn{1}{c|}{Status} & \multicolumn{1}{c|}{Reason} \\
-\hline FR1 User Management & Partial & Accounts, login, profile, age check and consent work. Email code and password reset are built but switched off: a verified sender needs a registered domain. \\
-\hline FR2 Inventory Mapping & Partial / simulated & Label reading, registration, location, reconciliation and manual edits work. In-cellar detection, stack detection and removal come from a scan simulator: no cellar or camera. \\
-\hline FR3 Search \& Visualization & Implemented & Search, location and map (2D and 3D) work; checked by tests, not on a real cellar. \\
-\hline FR4 Environmental Monitoring & Simulated & Storage, thresholds and sensor-disconnect alerts work, but on simulated readings: no physical sensors. \\
-\hline FR5 AI Recommendations & Partial & Pairing, drinking windows, storage tips and natural-language queries work. The GPU server runs only in tests and demos (fixed fallbacks otherwise). Personalized and budget wine lists exist in the backend only, with no form in the apps. \\
-\hline FR6 Daily Briefing & Partial & RSS ranking and display work. The AI note needs the GPU server and is shown on the door display only. \\
-\hline FR7 Market Value & Partial & WineAPI.io is integrated, but it had no prices for our catalog: most values and all trends are labelled estimates. \\
-\hline FR8 Multi-Cellar & Implemented & Several cellars per account, shared sync and cross-cellar search work; tested with simulated appliances only. \\
-\hline FR9 Multi-Agent LLM & Partial & Four LoRA sommeliers, adapter swapping, streaming and user-made sommeliers work, but the GPU server is rented only for tests and demos. Adapters load at server start. \\
-\hline FR10 Mobile Apps & Partial & Android and iOS browse, edit, set climate and show live in-app alerts. No push notifications; climate follows simulated telemetry. \\
-\hline NFR Search 2 s & Not measured & Design target; not load-tested. \\
-\hline NFR Update 10 s & Partial & Design target; WebSocket push shows changes in about a second in tests, not measured on the appliance. \\
-\hline NFR LLM 1.5 s & Measured & First token reaches the backend in 1.0--1.2 s through the RunPod proxy, within the target. \\
-\hline NFR RAM $<$ 1 GB & Not measured & Design goal; no model runs on the appliance, but its memory was not measured on hardware. \\
-\hline NFR Low power / heat & Not measured & Design goal; no appliance hardware to measure. \\
-\hline NFR Persistence & Partial & The database keeps data across restarts and the display keeps drafts; not tested on the appliance. \\
-\hline NFR Offline fallback & Partial & The door display caches reads and queues setpoint changes; the mobile apps have no offline mode. \\
-\hline NFR Cloud backup & Partial & Daily RDS backups are configured (7 days); a restore was not tested, and there is no application-level backup. \\
-\hline NFR Security \& Privacy & Implemented & Bearer tokens, hashed passwords, HTTPS via Caddy, per-owner scoping, consent, export and delete are implemented. PIPA compliance is our reading, not a legal review. \\
-\hline NFR Maintainability & Implemented & LLM providers are swappable in configuration; UI and API are separate. \\
-\hline NFR Usability & Partial & Connection state is shown and input is kept offline; no usability test with first-time users. \\
-\hline
-\end{tabularx}
-\end{minipage}\par\smallskip
-
 \subsection{Functional Requirements}
 
 \subsubsection{User Management}
@@ -1971,14 +1932,17 @@ This section describes the main use cases from the owner's point of view and lin
 
 \subsection{Current Limitations}\label{sec:limitations}
 \begin{itemize}
-    \item In-cellar bottle detection was not tested with real hardware; the scans come from a simulator. Label reading uses a real text-detection service, but its accuracy was measured on simulated text, not on a set of real label photographs.
-    \item The GPU server runs only during tests and demonstrations; otherwise the sommeliers, label reading, drinking notes, and briefing use their fixed fallbacks.
+    \item \textbf{No cellar hardware.} We had no physical cellar, internal camera, or transparent OLED door. In-cellar bottle detection (including stacked bottles and removals) is therefore not implemented on real hardware: the scans come from a simulator and the edge agent stands in for the appliance. Label reading uses a real text-detection service, but its accuracy was measured on simulated text, not on real label photographs.
+    \item \textbf{Simulated sensors.} There are no real temperature or humidity sensors or climate actuators. Readings, faults, and the effect of setpoint changes are simulated, so alerts and the climate history are demonstrated on simulated data only.
+    \item \textbf{Email switched off.} Email verification and password reset are implemented but switched off in the deployment, because a verified email sender requires a registered domain.
+    \item \textbf{Wine lists.} Personalized and budget-constrained wine lists exist in the backend only; no client offers the form.
+    \item \textbf{No push notifications.} Alerts reach the apps as in-app messages over the open connection only; push notifications to closed apps are not implemented.
+    \item \textbf{Market prices.} The market-price service needs an API key and is in public beta; it had no price records for our catalog wines, so most prices and all price trends are labeled estimates.
+    \item \textbf{GPU server on demand.} The GPU server is rented only for tests and demonstrations; otherwise the sommeliers, label reading, drinking notes, and briefing use fixed stand-in answers.
+    \item \textbf{Targets not all measured.} Only the first token of the sommelier dialogue was measured (1.0--1.2 s). The 2-second search target, the 10-second update target (about one second in tests), the 1 GB RAM and low-power goals, and a restore from the daily database backup were not measured or tested. Offline caching exists on the door display only and was not tested on appliance hardware.
     \item Estimated drinking windows are too short for Port, sweet wines, and top Bordeaux, which are rare in the review data, and they do not use the cellar's sensor history.
     \item The drinking notes and the briefing's AI note are shown on the door display only; the phone applications show the windows and the ranked news.
-    \item The market-price service is in public beta and had no price records for our catalog wines, so most prices are labeled estimates.
-    \item Email verification and password reset are implemented but switched off in the deployment, because a verified email sender requires a registered domain.
-    \item Personalized and budget-constrained wine lists exist in the backend only.
-    \item No formal usability test with first-time users was conducted.
+    \item No formal usability test with first-time users was conducted, and the privacy policy and PIPA compliance were not legally reviewed.
 \end{itemize}
 
 \subsection{Future Work}
