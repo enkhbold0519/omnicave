@@ -38,7 +38,7 @@ The system rests on four ideas:
 |---|---|
 | Paper | [PDF](documents/wine_cellar.pdf) · [LaTeX source](documents/wine_cellar.tex) |
 | Presentation slides | *coming soon* |
-| Blog | [Wiki](https://github.com/enkhbold0519/omnicave/wiki): [project overview (KO)](https://github.com/enkhbold0519/omnicave/wiki/Project-Overview-KO) · [AI part (KO)](https://github.com/enkhbold0519/omnicave/wiki/AI-Part-KO) · [AI part (EN)](https://github.com/enkhbold0519/omnicave/wiki/AI-Part-EN) |
+| Blog | [Project (KO)](https://github.com/enkhbold0519/omnicave/wiki/Project-Overview-KO) · [AI (KO)](https://github.com/enkhbold0519/omnicave/wiki/AI-Part-KO) · [AI (EN)](https://github.com/enkhbold0519/omnicave/wiki/AI-Part-EN) |
 | Demo video | *coming soon* |
 | Live demo | [omnicave.vercel.app](https://omnicave.vercel.app) |
 
