@@ -1932,14 +1932,17 @@ This section describes the main use cases from the owner's point of view and lin
 
 \subsection{Current Limitations}\label{sec:limitations}
 \begin{itemize}
-    \item In-cellar bottle detection was not tested with real hardware; the scans come from a simulator. Label reading uses a real text-detection service, but its accuracy was measured on simulated text, not on a set of real label photographs.
-    \item The GPU server runs only during tests and demonstrations; otherwise the sommeliers, label reading, drinking notes, and briefing use their fixed fallbacks.
+    \item \textbf{No cellar hardware.} We had no physical cellar, internal camera, or transparent OLED door. In-cellar bottle detection (including stacked bottles and removals) is therefore not implemented on real hardware: the scans come from a simulator and the edge agent stands in for the appliance. Label reading uses a real text-detection service, but its accuracy was measured on simulated text, not on real label photographs.
+    \item \textbf{Simulated sensors.} There are no real temperature or humidity sensors or climate actuators. Readings, faults, and the effect of setpoint changes are simulated, so alerts and the climate history are demonstrated on simulated data only.
+    \item \textbf{Email switched off.} Email verification and password reset are implemented but switched off in the deployment, because a verified email sender requires a registered domain.
+    \item \textbf{Wine lists.} Personalized and budget-constrained wine lists exist in the backend only; no client offers the form.
+    \item \textbf{No push notifications.} Alerts reach the apps as in-app messages over the open connection only; push notifications to closed apps are not implemented.
+    \item \textbf{Market prices.} The market-price service needs an API key and is in public beta; it had no price records for our catalog wines, so most prices and all price trends are labeled estimates.
+    \item \textbf{GPU server on demand.} The GPU server is rented only for tests and demonstrations; otherwise the sommeliers, label reading, drinking notes, and briefing use fixed stand-in answers.
+    \item \textbf{Targets not all measured.} Only the first token of the sommelier dialogue was measured (1.0--1.2 s). The 2-second search target, the 10-second update target (about one second in tests), the 1 GB RAM and low-power goals, and a restore from the daily database backup were not measured or tested. Offline caching exists on the door display only and was not tested on appliance hardware.
     \item Estimated drinking windows are too short for Port, sweet wines, and top Bordeaux, which are rare in the review data, and they do not use the cellar's sensor history.
     \item The drinking notes and the briefing's AI note are shown on the door display only; the phone applications show the windows and the ranked news.
-    \item The market-price service is in public beta and had no price records for our catalog wines, so most prices are labeled estimates.
-    \item Email verification and password reset are implemented but switched off in the deployment, because a verified email sender requires a registered domain.
-    \item Personalized and budget-constrained wine lists exist in the backend only.
-    \item No formal usability test with first-time users was conducted.
+    \item No formal usability test with first-time users was conducted, and the privacy policy and PIPA compliance were not legally reviewed.
 \end{itemize}
 
 \subsection{Future Work}
