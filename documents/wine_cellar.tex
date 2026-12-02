@@ -1085,12 +1085,12 @@ Fig.~\ref{fig:architecture} shows the system. It follows a thin-appliance, smart
     \item \textbf{AI and data services:} the AI models (an AI gateway and vLLM serving Qwen2.5-7B with four sommelier LoRA adapters on a RunPod GPU; the base model also reads labels and writes the drinking and briefing notes), Amazon Rekognition for reading label photos, and WineAPI.io for market prices. Only the backend calls them; clients never do, so keys and credentials stay on the server.
 \end{itemize}
 
-\begin{figure}[htbp]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{images/architecture-light.png}
+\includegraphics[width=\textwidth,trim=20 120 20 120,clip]{images/architecture-light.png}
 \caption{Overall system architecture. Clients reach the cloud only through Caddy; the backend calls the database, Amazon Rekognition, WineAPI.io, RSS feeds, and the RunPod GPU server (purple), where vLLM serves one base model with four sommelier adapters and, without an adapter, three smaller tasks.}
 \label{fig:architecture}
-\end{figure}
+\end{figure*}
 
 
 
@@ -1674,8 +1674,8 @@ This section describes the main use cases from the owner's point of view and lin
 
 \begin{figure}[htbp]
 \centering
-\shot[0.55]{link-appliance.jpg}{}
-\caption{Linking a simulated cellar appliance on the door display}
+\shot[0.48]{link-appliance.jpg}{}
+\caption{Linking a Simulated Cellar Appliance}
 \label{fig:uc-link-appliance}
 \end{figure}
 
