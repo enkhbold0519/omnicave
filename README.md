@@ -43,15 +43,6 @@ The system rests on four ideas:
 - **One account, every screen.** The door display, the Android app and the iOS app share one cloud backend and stay
   in sync live, across several cellars under one account.
 
-## Demo Video
-
-[![Watch the OmniCave demo video](documents/images/demo-video.jpg)](https://youtu.be/ECNKfblYHmk)
-
-A two-minute tour of OmniCave (click to watch on YouTube). All footage is recorded from the running apps: the door
-display, live sync with the Android app, and the AI sommeliers answering on the deployed LoRA models.
-
-<sub>Music: "Fashion Calm Technology" by Infraction ([source](https://youtu.be/Fga-yAFZBns)).</sub>
-
 ## Key Features
 
 - **AI sommelier debate:** four fictional sommeliers (Victor, Livia, Marcus and Jordan), each a LoRA adapter on one
@@ -73,20 +64,18 @@ display, live sync with the Android app, and the AI sommeliers answering on the 
   across several cellars, with offline caching.
 - **Privacy by design:** 19+ age check, PIPA consents, and data export and account deletion.
 
+## Demo Video
+
+[![Watch the OmniCave demo video](documents/images/demo-video.jpg)](https://youtu.be/ECNKfblYHmk)
+
+A two-minute tour of OmniCave (click to watch on YouTube). All footage is recorded from the running apps: the door
+display, live sync with the Android app, and the AI sommeliers answering on the deployed LoRA models.
+
+<sub>Music: "Fashion Calm Technology" by Infraction ([source](https://youtu.be/Fga-yAFZBns)).</sub>
+
 ## Architecture
 
 <img src="documents/images/architecture-light.png" alt="OmniCave architecture" width="100%">
-
-## Try OmniCave
-
-1. Open the live demo linked above, create an account, and sign in. The app creates a sample cellar with bottles.
-2. Open **Inventory**, search for a wine, and select it. In its details, choose **Find** to highlight the bottle. Switch between **Door** and **3D** to see its position.
-3. Open **Sommelier** to start a tasting, or **Briefing** to see news and drinking windows for the cellar.
-
-The prototype uses simulated in-cellar scans and climate readings. AI features use fallback responses when the GPU service is unavailable.
-
-For a local browser demo, start the [backend](backend/README.md) with its default mock providers, then start the [door display](webos/README.md).
-See the [Android setup](mobile/Kotlin/README.md) and [iOS setup](mobile/ios/how-to-run-ios-app.md) for native clients.
 
 ## Tech Stack
 
@@ -99,6 +88,17 @@ See the [Android setup](mobile/Kotlin/README.md) and [iOS setup](mobile/ios/how-
 | AI sommeliers | Qwen2.5-7B-Instruct with one LoRA adapter per sommelier, served by vLLM on RunPod, behind our RAG gateway |
 | Vision and data | Amazon Rekognition (label text), WineAPI.io (market prices) |
 | Infrastructure | Amazon EC2, Docker Compose, Caddy (HTTPS), GitHub Actions (CI) |
+
+## Try OmniCave
+
+1. Open the live demo linked above, create an account, and sign in. The app creates a sample cellar with bottles.
+2. Open **Inventory**, search for a wine, and select it. In its details, choose **Find** to highlight the bottle. Switch between **Door** and **3D** to see its position.
+3. Open **Sommelier** to start a tasting, or **Briefing** to see news and drinking windows for the cellar.
+
+The prototype uses simulated in-cellar scans and climate readings. AI features use fallback responses when the GPU service is unavailable.
+
+For a local browser demo, start the [backend](backend/README.md) with its default mock providers, then start the [door display](webos/README.md).
+See the [Android setup](mobile/Kotlin/README.md) and [iOS setup](mobile/ios/how-to-run-ios-app.md) for native clients.
 
 ## Testing
 
