@@ -121,7 +121,7 @@ Split by producer 80/20: `data/drink_{train,eval}.jsonl`.
 
 ## Rebuild from scratch (measured: about 2 h on an A100, $4.45)
 The data builders read the X-Wines downloads and the research-only Wine Enthusiast review mirror from
-`data/raw/`. The [paper's bibliography](../documents/wine_cellar.pdf) lists the source datasets.
+`data/raw/`. The [paper's bibliography](../documents/OmniCave.pdf) lists the source datasets.
 
 ```bash
 python build_xwines.py && python build_pool.py          # local, needs data/raw

@@ -1,7 +1,7 @@
 # CLAUDE.md — OmniCave
 
 AI-driven wine cellar management system with a transparent-display door (Hanyang Univ. Software Engineering
-team project, aimed at an LG SIGNATURE demo). The paper / spec is `documents/wine_cellar.tex`. Treat it as the
+team project, aimed at an LG SIGNATURE demo). The paper / spec is `documents/OmniCave.tex`. Treat it as the
 source of truth for requirements (FR1–FR10, NFRs). When proposing something the paper doesn't say, label it as a
 proposal.
 

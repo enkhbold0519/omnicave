@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-POLICY_VERSION = "2026-11-18"
+POLICY_VERSION = "2026-12-03"
 _DIR = Path(__file__).resolve().parent / "policies"
 
 CONSENTS = [
