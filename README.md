@@ -32,6 +32,15 @@ The system rests on four ideas:
 - **One account, every screen.** The door display, the Android app and the iOS app share one cloud backend and stay
   in sync live, across several cellars under one account.
 
+## Demo Video
+
+[![Watch the OmniCave demo video](documents/images/demo-video.jpg)](https://youtu.be/ECNKfblYHmk)
+
+A two-minute tour of OmniCave (click to watch on YouTube). All footage is recorded from the running apps: the door
+display, live sync with the Android app, and the AI sommeliers answering on the deployed LoRA models.
+
+<sub>Music: "Fashion Calm Technology" by Infraction ([source](https://youtu.be/Fga-yAFZBns)).</sub>
+
 ## Links
 
 | Resource | Link |
@@ -39,7 +48,7 @@ The system rests on four ideas:
 | Paper | [PDF](documents/wine_cellar.pdf) · [LaTeX source](documents/wine_cellar.tex) |
 | Presentation slides | *coming soon* |
 | Blog | [Project (KO)](https://github.com/enkhbold0519/omnicave/wiki/Project-Overview-KO) · [AI (KO)](https://github.com/enkhbold0519/omnicave/wiki/AI-Part-KO) · [AI (EN)](https://github.com/enkhbold0519/omnicave/wiki/AI-Part-EN) |
-| Demo video | *coming soon* |
+| Demo video | [YouTube](https://youtu.be/ECNKfblYHmk) |
 | Live demo | [omnicave.vercel.app](https://omnicave.vercel.app) |
 
 ## Key Features
@@ -113,10 +122,6 @@ cd webos/wine-cellar-display && npm test          # door display
 cd mobile/Kotlin && bash ./gradlew :app:testDebugUnitTest  # Android
 cd mobile/ios && swift test                       # iOS (macOS only)
 ```
-
-## Demo Video
-
-*Coming soon.*
 
 ## Repository
 
