@@ -6,6 +6,40 @@
 
 <img src="documents/images/hero-light.png" alt="OmniCave" width="100%">
 
+<p align="center">
+  <a href="https://github.com/enkhbold0519/omnicave/actions/workflows/ci.yml"><img src="https://github.com/enkhbold0519/omnicave/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+</p>
+
+<sub>Option A</sub>
+
+<p align="center">
+  <a href="documents/wine_cellar.pdf"><img src="https://img.shields.io/badge/Paper-PDF-555555?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Paper PDF"></a>
+  <a href="documents/wine_cellar.tex"><img src="https://img.shields.io/badge/Paper-LaTeX-008080?style=for-the-badge&logo=latex&logoColor=white" alt="Paper LaTeX source"></a>
+  <a href="https://youtu.be/ECNKfblYHmk"><img src="https://img.shields.io/badge/Demo_video-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video"></a>
+  <a href="https://omnicave.vercel.app"><img src="https://img.shields.io/badge/Live_demo-omnicave.vercel.app-B08D57?style=for-the-badge&logo=vercel&logoColor=white" alt="Live demo"></a>
+  <br>
+  <a href="https://github.com/enkhbold0519/omnicave/wiki/Project-Overview-KO"><img src="https://img.shields.io/badge/Blog-Project_%28KO%29-24292F?style=for-the-badge&logo=github&logoColor=white" alt="Blog: Project (KO)"></a>
+  <a href="https://github.com/enkhbold0519/omnicave/wiki/AI-Part-KO"><img src="https://img.shields.io/badge/Blog-AI_%28KO%29-24292F?style=for-the-badge&logo=github&logoColor=white" alt="Blog: AI (KO)"></a>
+  <a href="https://github.com/enkhbold0519/omnicave/wiki/AI-Part-EN"><img src="https://img.shields.io/badge/Blog-AI_%28EN%29-24292F?style=for-the-badge&logo=github&logoColor=white" alt="Blog: AI (EN)"></a>
+  <img src="https://img.shields.io/badge/Slides-coming_soon-lightgrey?style=for-the-badge&logo=googleslides&logoColor=white" alt="Slides: coming soon">
+</p>
+
+<sub>Option B</sub>
+
+<p align="center">
+  <b>Paper</b> <a href="documents/wine_cellar.pdf">PDF</a> · <a href="documents/wine_cellar.tex">LaTeX</a>
+  &nbsp;|&nbsp; <b><a href="https://youtu.be/ECNKfblYHmk">Demo video</a></b>
+  &nbsp;|&nbsp; <b><a href="https://omnicave.vercel.app">Live demo</a></b>
+  &nbsp;|&nbsp; <b>Blog</b> <a href="https://github.com/enkhbold0519/omnicave/wiki/Project-Overview-KO">Project (KO)</a> · <a href="https://github.com/enkhbold0519/omnicave/wiki/AI-Part-KO">AI (KO)</a> · <a href="https://github.com/enkhbold0519/omnicave/wiki/AI-Part-EN">AI (EN)</a>
+  &nbsp;|&nbsp; <b>Slides</b> <i>coming soon</i>
+</p>
+
+<sub>Option C</sub>
+
+| Paper | Demo video | Live demo | Blog | Slides |
+|:---:|:---:|:---:|:---:|:---:|
+| [PDF](documents/wine_cellar.pdf) · [LaTeX](documents/wine_cellar.tex) | [YouTube](https://youtu.be/ECNKfblYHmk) | [omnicave.vercel.app](https://omnicave.vercel.app) | [Project (KO)](https://github.com/enkhbold0519/omnicave/wiki/Project-Overview-KO) · [AI (KO)](https://github.com/enkhbold0519/omnicave/wiki/AI-Part-KO) · [AI (EN)](https://github.com/enkhbold0519/omnicave/wiki/AI-Part-EN) | *coming soon* |
+
 ## Overview
 
 Premium wine cellars today are passive appliances: they hold temperature and humidity, but the owner still tracks
@@ -32,15 +66,6 @@ The system rests on four ideas:
 - **One account, every screen.** The door display, the Android app and the iOS app share one cloud backend and stay
   in sync live, across several cellars under one account.
 
-## Demo Video
-
-[![Watch the OmniCave demo video](documents/images/demo-video.jpg)](https://youtu.be/ECNKfblYHmk)
-
-A two-minute tour of OmniCave (click to watch on YouTube). All footage is recorded from the running apps: the door
-display, live sync with the Android app, and the AI sommeliers answering on the deployed LoRA models.
-
-<sub>Music: "Fashion Calm Technology" by Infraction ([source](https://youtu.be/Fga-yAFZBns)).</sub>
-
 ## Links
 
 | Resource | Link |
@@ -50,6 +75,15 @@ display, live sync with the Android app, and the AI sommeliers answering on the 
 | Blog | [Project (KO)](https://github.com/enkhbold0519/omnicave/wiki/Project-Overview-KO) · [AI (KO)](https://github.com/enkhbold0519/omnicave/wiki/AI-Part-KO) · [AI (EN)](https://github.com/enkhbold0519/omnicave/wiki/AI-Part-EN) |
 | Demo video | [YouTube](https://youtu.be/ECNKfblYHmk) |
 | Live demo | [omnicave.vercel.app](https://omnicave.vercel.app) |
+
+## Demo Video
+
+[![Watch the OmniCave demo video](documents/images/demo-video.jpg)](https://youtu.be/ECNKfblYHmk)
+
+A two-minute tour of OmniCave (click to watch on YouTube). All footage is recorded from the running apps: the door
+display, live sync with the Android app, and the AI sommeliers answering on the deployed LoRA models.
+
+<sub>Music: "Fashion Calm Technology" by Infraction ([source](https://youtu.be/Fga-yAFZBns)).</sub>
 
 ## Key Features
 
