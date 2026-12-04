@@ -17,7 +17,7 @@ All apps talk to **one shared backend** (`backend/`) over the same REST + WebSoc
 | `mobile/Kotlin/` | Native Android companion app (Jetpack Compose) | see `mobile/Kotlin/README.md` |
 | `mobile/ios/` | Native SwiftUI iOS companion app (needs a Mac with Xcode) | see `mobile/ios/how-to-run-ios-app.md` |
 | `AI-7B/` | Critic-debate AI: 4 persona LoRAs on Qwen2.5-7B + RAG evidence, trained and served on RunPod | see `AI-7B/CLAUDE.md` |
-| `documents/` | LaTeX paper and requirements coverage | — |
+| `documents/` | LaTeX paper, slides, diagrams | — |
 | `.github/workflows/` | CI: backend tests (SQLite + PostgreSQL), prompt sync, display build, Android build | — |
 
 Before changing a folder you don't own, check its README / CLAUDE.md first and keep the change scoped.

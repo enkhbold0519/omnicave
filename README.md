@@ -30,46 +30,35 @@ drift from what is really on the racks and many give up on tracking altogether.
 
 The system rests on four ideas:
 
-- **The cellar knows its contents.** Each bottle's label is read once when it goes in, the system suggests a free
-  spot, and every position is tracked in centimetres, including bottles stacked freely without fixed slots.
-  Successive cellar scans are turned into new, moved, removed and hidden bottles.
-- **AI sommeliers in the cloud.** Four fictional AI sommeliers, each judging wine like a different kind of critic,
-  debate a wine live on the door. They share one base language model with a separate LoRA adapter per sommelier,
-  served in the cloud, so the cellar's own computer stays small, cool and cheap.
-- **Advice that comes to you.** The cellar tells the owner when each bottle is ready to drink, writes a daily news
-  briefing tied to their bottles and suggests wines for a meal. The AI states facts only from evidence retrieved
-  for that wine: drinking and briefing notes are checked against it before they are shown, and the sommeliers were
-  trained only on answers that passed the same kind of check.
-- **One account, every screen.** The door display, the Android app and the iOS app share one cloud backend and stay
-  in sync live, across several cellars under one account.
+- **The cellar knows its contents:** labels are read once, and every bottle's position is tracked in centimeters.
+- **AI sommeliers:** four fictional critics debate a wine on the door.
+- **Advice that comes to you:** drinking windows, a daily briefing and meal pairing.
+- **One account, every screen:** the door, Android and iOS stay in sync.
 
 ## Key Features
 
-- **AI sommelier debate:** four fictional sommeliers (Victor, Livia, Marcus and Jordan), each a LoRA adapter on one
-  shared Qwen2.5-7B model served by vLLM, debate a bottle with evidence retrieved for that wine, streamed word by word. On
-  unseen wines they stay in character in 98–100% of answers, against 0–28% for the base model.
-- **Label recognition:** photograph a bottle; Amazon Rekognition reads the text, the same Qwen model turns it into
-  wine fields (fixing OCR slips, never inventing a vintage), the backend matches it to a wine and suggests a free spot,
-  and the owner confirms. Wines outside the catalog keep the fields the model read.
-- **Drinking windows:** wines without a known window get one from an aging table built from review data covering
-  13,561 wines, 2,841 with both window endpoints (status match 87.5%, against 69.2% for a fixed rule).
-- **Bottles mapped in centimetres:** free stacking with gravity, a to-scale door view and a 3D view. Scan
-  reconciliation turns successive scans into new, moved, removed and hidden bottles.
-- **Climate monitoring:** temperature and humidity per zone, with history and alerts, from the paired appliance
-  (simulated readings when no appliance is connected).
-- **Daily briefing and collection value:** wine news ranked against the owner's bottles, with a short AI note that
-  links today's stories to those bottles and cites each one, plus bottles ready to drink and market value over time.
-  Prices come from WineAPI.io where available, otherwise a labelled estimate.
-- **One account, every screen:** the door display, the Android app and the iOS app stay in sync live over WebSocket,
-  across several cellars, with offline caching.
-- **Privacy by design:** 19+ age check, PIPA consents, and data export and account deletion.
+- **AI sommelier debate:** four fictional sommeliers (Victor, Livia, Marcus and Jordan), one LoRA adapter each on
+  Qwen2.5-7B, debate a bottle using evidence retrieved for that wine. On unseen wines, 98–100% of their answers pass
+  our checks, against 0–28% for the base model.
+- **Ask the sommeliers:** pair a wine with a meal, ask what to open tonight, or ask your own question.
+- **Label reading:** Amazon Rekognition reads the label, Qwen turns the text into wine fields, the backend suggests a
+  free spot, and the owner confirms.
+- **Drinking windows:** an aging table built from 13,561 reviewed wines (87.5% status match, against 69.2% for a fixed
+  rule), explained in one line by the AI.
+- **Daily briefing:** wine news ranked by the owner's producers, regions and grapes, with a short AI note that cites
+  each story.
+- **Free bottle mapping:** positions in centimeters with supported stacking, a to-scale door view and a 3D view. Each
+  scan is reconciled into new, moved, hidden and removed bottles.
+- **Climate monitoring:** temperature and humidity per zone, with history and alerts.
+- **Collection value:** market value over time, from WineAPI.io where available, otherwise a labeled estimate.
+- **Live sync:** the door, Android and iOS share one account and several cellars, updated live over WebSocket.
+- **Privacy:** 19+ age check, PIPA consents, data export and account deletion.
 
 ## Demo Video
 
 [![Watch the OmniCave demo video](documents/images/demo-video.jpg)](https://youtu.be/ECNKfblYHmk)
 
-A two-minute tour of OmniCave (click to watch on YouTube). All footage is recorded from the running apps: the door
-display, live sync with the Android app, and the AI sommeliers answering on the deployed LoRA models.
+A two-minute tour, recorded from the running apps: the door display, live sync with Android, and the AI sommeliers.
 
 <sub>Music: "Fashion Calm Technology" by Infraction ([source](https://youtu.be/Fga-yAFZBns)).</sub>
 
@@ -81,13 +70,13 @@ display, live sync with the Android app, and the AI sommeliers answering on the 
 
 | Layer | Technologies |
 |---|---|
-| Door display | React 19, TypeScript, Vite, webOS; |
+| Door display | React 19, TypeScript, Vite, webOS |
 | Mobile | Kotlin, Jetpack Compose (Android); SwiftUI (iOS) |
-| Backend | Python 3.12, FastAPI, WebSocket (live sync)|
+| Backend | Python 3.12, FastAPI, WebSocket (live sync) |
 | Database | PostgreSQL 17 on Amazon RDS; SQLite for development |
-| AI sommeliers | Qwen2.5-7B-Instruct with one LoRA adapter per sommelier, served by vLLM on RunPod, behind our RAG gateway |
-| Vision and data | Amazon Rekognition (label text), WineAPI.io (market prices) |
-| Infrastructure | Amazon EC2, Docker Compose, Caddy (HTTPS), GitHub Actions (CI) |
+| AI | Qwen2.5-7B-Instruct, four LoRA adapters, vLLM on RunPod, RAG gateway |
+| External services | Amazon Rekognition (label text), WineAPI.io (market prices), RSS feeds (wine news) |
+| Infrastructure | Amazon EC2, Docker Compose, Caddy (HTTPS), Vercel, GitHub Actions (CI) |
 
 ## Try OmniCave
 
@@ -102,16 +91,15 @@ See the [Android setup](mobile/Kotlin/README.md) and [iOS setup](mobile/ios/how-
 
 ## Testing
 
-The [GitHub Actions workflow](.github/workflows/ci.yml) runs six jobs on pull requests, pushes to `main` or `tests-ci`,
-and manual dispatch. The backend suite exercises the shared API routes over HTTP using the development server and a
-temporary database, once on SQLite and once on PostgreSQL 17. The backend tests cover 84% of the backend's code lines.
+Six [GitHub Actions jobs](.github/workflows/ci.yml) run on every pull request. The backend tests run on both SQLite
+and PostgreSQL 17 and cover 84% of the backend code.
 
 | Component | Tests | What they cover | Runs in |
 |---|---|---|---|
-| Backend (pytest) | 66 | accounts, consents, inventory, geometry, scan reconciliation, label reading, devices, climate, AI, live sync, drinking windows, briefing, prices | CI (SQLite and PostgreSQL) |
+| Backend (pytest) | 66 | accounts and consents, inventory and geometry, scan reconciliation, labels, devices, climate, AI, live sync, prices | CI (SQLite and PostgreSQL) |
 | Door display (Vitest) | 18 | sommelier score badges, offline cache and write queue, logout clean-up, screen saver | CI, before every build |
 | Android (JUnit) | 11 | JSON models | CI, after compiling the app |
-| iOS (XCTest) | 30 | JSON models, offline mode, API client; one UI journey | CI on macOS (29); the UI journey on a Mac with the iOS Simulator |
+| iOS (XCTest) | 30 | JSON models, offline mode, API client; one UI journey | CI on macOS (29); the UI journey runs on a Mac with the iOS Simulator |
 | AI prompt check | 1 | the served debate prompt still equals the one the LoRAs were trained on | CI |
 
 The tests found real defects: a database statement that worked only on SQLite, offline changes sent twice after
@@ -139,7 +127,7 @@ omnicave/
 │   └── ios/                   # iOS app
 ├── AI-7B/                     # sommelier LoRA training, evaluation and RAG gateway
 ├── deploy/                    # AWS deployment (Docker Compose, Caddy)
-├── documents/                 # paper, requirements coverage, diagrams
+├── documents/                 # paper, slides, diagrams
 └── .github/workflows/         # CI
 ```
 
