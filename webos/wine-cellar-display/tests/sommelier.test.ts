@@ -22,6 +22,11 @@ describe('parseMessage', () => {
     expect(parseMessage('x Score: 91-93. Peak: 2029.').score?.normalized).toBe(91)
   })
 
+  it('removes cellar bottle numbers without leaving empty brackets', () => {
+    expect(parseMessage('Open the Barolo 2018 (#12). It is ready.').body).toBe('Open the Barolo 2018. It is ready.')
+    expect(parseMessage('Try [bottle #3], then #4 — the Chablis (2020).').body).toBe('Try, then the Chablis (2020).')
+  })
+
   it('leaves a message without a score line unchanged', () => {
     expect(parseMessage('Open it tonight.')).toEqual({ body: 'Open it tonight.' })
   })
