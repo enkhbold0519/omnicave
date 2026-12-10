@@ -11,7 +11,7 @@
 <table>
   <tr><th width="300">Resource</th><th width="1000">Link</th></tr>
   <tr><td>Paper</td><td><a href="documents/OmniCave.pdf">PDF</a> · <a href="documents/OmniCave.tex">LaTeX source</a></td></tr>
-  <tr><td>Presentation slides</td><td><a href="documents/OmniCave_Presentation.pdf">PDF</a> · <a href="documents/OmniCave_Presentation.pptx">PowerPoint</a></td></tr>
+  <tr><td>Presentation slides (KO)</td><td><a href="documents/OmniCave_Presentation.pdf">PDF</a> · <a href="documents/OmniCave_Presentation.pptx">PowerPoint</a></td></tr>
   <tr><td>Blog</td><td><a href="https://github.com/enkhbold0519/omnicave/wiki/Project-Overview-KO">Project (KO)</a> · <a href="https://github.com/enkhbold0519/omnicave/wiki/AI-Part-KO">AI (KO)</a> · <a href="https://github.com/enkhbold0519/omnicave/wiki/AI-Part-EN">AI (EN)</a></td></tr>
   <tr><td>Demo video</td><td><a href="https://youtu.be/Z9uF0HY8D40">YouTube</a></td></tr>
   <tr><td>Live demo</td><td><a href="https://omnicave.vercel.app">omnicave.vercel.app</a></td></tr>
