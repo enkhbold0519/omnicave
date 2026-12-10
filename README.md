@@ -11,9 +11,9 @@
 <table>
   <tr><th width="300">Resource</th><th width="1000">Link</th></tr>
   <tr><td>Paper</td><td><a href="documents/OmniCave.pdf">PDF</a> · <a href="documents/OmniCave.tex">LaTeX source</a></td></tr>
-  <tr><td>Presentation slides</td><td><a href="documents/OmniCave_Presentation.pdf">PDF</a> · <a href="documents/OmniCave_Presentation.pptx">PowerPoint</a></td></tr>
+  <tr><td>Presentation slides (KO)</td><td><a href="documents/OmniCave_Presentation.pdf">PDF</a> · <a href="documents/OmniCave_Presentation.pptx">PowerPoint</a></td></tr>
   <tr><td>Blog</td><td><a href="https://github.com/enkhbold0519/omnicave/wiki/Project-Overview-KO">Project (KO)</a> · <a href="https://github.com/enkhbold0519/omnicave/wiki/AI-Part-KO">AI (KO)</a> · <a href="https://github.com/enkhbold0519/omnicave/wiki/AI-Part-EN">AI (EN)</a></td></tr>
-  <tr><td>Demo video</td><td><a href="https://youtu.be/ECNKfblYHmk">YouTube</a></td></tr>
+  <tr><td>Demo video</td><td><a href="https://youtu.be/Z9uF0HY8D40">YouTube</a></td></tr>
   <tr><td>Live demo</td><td><a href="https://omnicave.vercel.app">omnicave.vercel.app</a></td></tr>
 </table>
 
@@ -56,7 +56,7 @@ The system rests on four ideas:
 
 ## Demo Video
 
-[![Watch the OmniCave demo video](documents/images/demo-video.jpg)](https://youtu.be/ECNKfblYHmk)
+[![Watch the OmniCave demo video](documents/images/demo-video.jpg)](https://youtu.be/Z9uF0HY8D40)
 
 A two-minute tour, recorded from the running apps: the door display, live sync with Android, and the AI sommeliers.
 
@@ -97,7 +97,7 @@ and PostgreSQL 17 and cover 84% of the backend code.
 | Component | Tests | What they cover | Runs in |
 |---|---|---|---|
 | Backend (pytest) | 66 | accounts and consents, inventory and geometry, scan reconciliation, labels, devices, climate, AI, live sync, prices | CI (SQLite and PostgreSQL) |
-| Door display (Vitest) | 18 | sommelier score badges, offline cache and write queue, logout clean-up, screen saver | CI, before every build |
+| Door display (Vitest) | 19 | sommelier score badges, offline cache and write queue, logout clean-up, screen saver | CI, before every build |
 | Android (JUnit) | 11 | JSON models | CI, after compiling the app |
 | iOS (XCTest) | 30 | JSON models, offline mode, API client; one UI journey | CI on macOS (29); the UI journey runs on a Mac with the iOS Simulator |
 | AI prompt check | 1 | the served debate prompt still equals the one the LoRAs were trained on | CI |
@@ -132,6 +132,8 @@ omnicave/
 ```
 
 ## Team
+
+**Four Seasons**
 
 | Name | Organization | Email |
 |---|---|---|
