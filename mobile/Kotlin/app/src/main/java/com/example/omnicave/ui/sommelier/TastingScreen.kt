@@ -66,7 +66,7 @@ class Topic(val title: String, val isWine: Boolean, val json: JsonObject)
 class Parsed(val body: String, val score: String?, val peak: Int?)
 
 private val SCORE = Regex("""\n?\s*Score:\s*([^\n]+?)\.?\s*Peak:\s*(\d{4})\.?\s*$""", RegexOption.IGNORE_CASE)
-private val BOTTLE_REF = Regex("""#\d+\s*[—:-]?\s*""")
+private val BOTTLE_REF = Regex("""\s*[(\[]\s*(?:bottle\s*)?#\d+\s*[)\]]|#\d+\s*[—:-]?\s*""", RegexOption.IGNORE_CASE)
 
 /** Wine turns end with "Score: 94. Peak: 2028." That line is taken out of the text and shown as a badge. */
 fun parseMessage(text: String): Parsed {

@@ -51,10 +51,13 @@ export function newTasting(topic: Topic, personas: Persona[]): Tasting {
 /* ---------- reading a sommelier's message ---------- */
 export interface Parsed { body: string; score?: { label: string; normalized: number }; peak?: number }
 
+// the cellar number the model writes ("#12"); a bracketed one goes with its brackets, or "()" stays behind
+const BOTTLE_REF = /\s*[([]\s*(?:bottle\s*)?#\d+\s*[)\]]|#\d+\s*[—:-]?\s*/gi
+
 /** Wine turns end with "Score: 94. Peak: 2028." — pulled out of the text and shown as a badge. */
 export function parseMessage(text: string): Parsed {
   const m = text.match(/\n?\s*Score:\s*([^\n]+?)\.?\s*Peak:\s*(\d{4})\.?\s*$/i)
-  const body = (m ? text.slice(0, m.index) : text).replace(/#\d+\s*[—:-]?\s*/g, '').trim()
+  const body = (m ? text.slice(0, m.index) : text).replace(BOTTLE_REF, '').trim()
   if (!m) return { body }
   const label = m[1].trim()
   return { body, score: { label, normalized: normalize(label) }, peak: Number(m[2]) }
